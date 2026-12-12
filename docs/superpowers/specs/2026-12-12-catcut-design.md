@@ -1,6 +1,6 @@
 # CatCut — Documento de diseño
 
-Fecha: 2026-12-12 · Estado: borrador para revisión
+Fecha: 2026-12-12 · Estado: listo para aprobación
 
 ## 1. Qué es y por qué existe
 
@@ -24,10 +24,12 @@ CatCut, con la misma rapidez que en CapCut, y dejar de pagar la suscripción.
 - Equipos de destino:
   - MacBook Air M5 (dueño; llega en unas 2 semanas, aproximadamente el
     2026-12-26). Es también la máquina de desarrollo y pruebas.
-  - MacBook Neo de la pareja (chip Apple serie A, 8 GB de RAM). Usuaria
-    final; no se usa para desarrollar.
+  - MacBook Neo de la pareja (chip A18 Pro, 8 GB de RAM). Usuaria final;
+    no se usa para desarrollar ni para pruebas durante la construcción.
 - Todo funciona en local: los archivos viven en el disco de cada Mac.
-- Interfaz en español.
+- Interfaz en español. Ambos hablan solo español en sus videos.
+- Cada uno edita y publica sus propios videos; no se pasan proyectos entre
+  Macs.
 
 ## 3. Metas
 
@@ -48,6 +50,8 @@ CatCut, con la misma rapidez que en CapCut, y dejar de pagar la suscripción.
 - Efectos con IA más allá de los subtítulos (quitar fondo, mejorar voz,
   avatares). Pueden llegar en fases posteriores.
 - Publicar directamente en las redes desde la app.
+- Pasar proyectos de una Mac a otra (empaquetar el proyecto con sus medios).
+- Subtítulos en otros idiomas que no sean español.
 
 ## 5. Anti-metas (sería un fracaso aunque funcione)
 
@@ -154,7 +158,7 @@ fuera del alcance.
    bucle (unas 10 de cada tipo).
 6. **Subtítulos automáticos**:
    - Se generan sin conexión a partir del audio del proyecto o de un clip,
-     en español (y en inglés como segundo idioma).
+     en español.
    - Aparecen como bloques en su propia pista, uno por frase, con tiempos por
      palabra.
    - Edición: corregir texto, unir y dividir bloques, ajustar tiempos, y un
@@ -206,7 +210,9 @@ fuera del alcance.
    de Apple (incluido en macOS 26, sin descargar modelos) con whisper.cpp
    (aceleración Metal, modelo de 1–2 GB como máximo por los 8 GB de la Neo).
    Elegir según la precisión en español con audio real de los usuarios y la
-   velocidad. Se puede ofrecer el otro como alternativa.
+   velocidad. Solo se necesita español, así que un modelo afinado o más
+   pequeño centrado en español es válido. Se puede ofrecer el otro como
+   alternativa.
 2. **Texto en el video**: renderizarlo con Core Text sobre Metal o
    Core Image, o con capas de Core Animation (`AVVideoCompositionCoreAnimationTool`).
    Elegir lo que garantice que la vista previa y el exporte sean idénticos.
